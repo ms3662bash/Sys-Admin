@@ -55,6 +55,19 @@ function createApp(users, config) {
     res.json({ success: true, message: 'Login successful!', token: signToken(user, config.jwt) });
   });
 
+#=============================
+  app.post('/api/auth/logout', requireAuth(users, config.jwt), (req, res) => {
+    if (config.cookieName) {
+      res.clearCookie(config.cookieName, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production',
+      });
+    }
+    res.json({ success: true, message: 'Logged out successfully.' });
+  });
+#=============================
+
   app.get('/api/auth/me', requireAuth(users, config.jwt), (req, res) => {
     res.json({ success: true, user: req.user });
   });
