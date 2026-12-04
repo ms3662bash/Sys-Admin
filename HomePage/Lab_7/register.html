@@ -27,5 +27,39 @@
 
     <script src="api-config.js"></script>
     <script src="register.js"></script>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysAdmin Notes - Register</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+
+    <div class="register-card">
+        <h2>Register</h2>
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <input type="text" name="username" placeholder="username" required>
+            </div>
+            <div class="form-group">
+                <input type="email" name="email" placeholder="email" required>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="password" required>
+            </div>
+            <button type="submit" class="register-btn">Register button</button>
+            <div id="message" role="status"></div>
+        </form>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script src="register.js"></script>
+    <!-- ======= Frontend scripts added below: loads shared API/token config (config.js) ============ -->
+    <script src="config.js"></script>
+    <!-- ====== End of frontend scripts ========================= -->
+</body>
+</html>
 </body>
 </html>
