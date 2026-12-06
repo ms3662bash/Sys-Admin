@@ -26,7 +26,26 @@
     <main class="container">
         <!-- Search Bar (API Search Placeholder) -->
         <section class="search-section">
-            <input type="text" id="searchInput" placeholder="Search technical notes by title or category...">
+            <!-- ###################### ADDED BELOW: Search input wrapped in .search-controls with category filter, clear button, and live status banner ###################### -->
+            <div class="search-controls">
+                <input type="text" id="searchInput" placeholder="Search technical notes by title or category..." aria-label="Search technical notes by title or category">
+                <select id="categoryFilter" aria-label="Filter notes by category">
+                    <option value="all">All Categories</option>
+                    <option value="Ansible">Ansible</option>
+                    <option value="DevOps">DevOps</option>
+                    <option value="Kubernetes">Kubernetes</option>
+                    <option value="Containers">Containers</option>
+                    <option value="Database">Database</option>
+                    <option value="PostgreSQL">PostgreSQL</option>
+                    <option value="Storage">Storage</option>
+                    <option value="Linux">Linux</option>
+                    <option value="Nginx">Nginx</option>
+                    <option value="Networking">Networking</option>
+                </select>
+                <button type="button" id="clearSearchBtn">Clear</button>
+            </div>
+            <div id="searchStatus" class="search-status" role="status" aria-live="polite"></div>
+            <!-- ###################### END ADDED SEARCH CONTROLS ###################### -->
         </section>
 
         <!-- Cards Grid -->
@@ -114,6 +133,9 @@
   <!-- ======= Frontend scripts added below: loads shared API/token config (config.js) and handles auth check, 
     logout flow, and note search (home.js) ============ -->
     <script src="config.js"></script>
+    <!-- ###################### ADDED BELOW: Loads search.js before home.js so search/filter bindings initialize cleanly ###################### -->
+    <script src="search.js"></script>
+    <!-- ###################### END ADDED SEARCH SCRIPT ###################### -->
     <script src="home.js"></script>
     <!-- ====== End of frontend scripts ========================= -->
 </body>
