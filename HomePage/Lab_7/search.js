@@ -4,7 +4,10 @@
 // local card filtering if needed, and renders loading/empty/error states.
 // ============================================================================
 (function () {
-  const API_BASE = window.APP_CONFIG?.apiBaseUrl || "";
+  const cfg = typeof APP_CONFIG !== "undefined" ? APP_CONFIG : window.APP_CONFIG || {};
+  const API_BASE = cfg.API_BASE_URL || cfg.apiBaseUrl || "";
+  const TOKEN_KEY = cfg.TOKEN_KEY || cfg.tokenKey || "token";
+
   const searchInput = document.getElementById("searchInput");
   const categoryFilter = document.getElementById("categoryFilter");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
@@ -122,7 +125,7 @@
         params.set("category", selectedCategory);
       }
 
-      const token = sessionStorage.getItem("authToken") || localStorage.getItem("authToken");
+      const token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
       const headers = { "Content-Type": "application/json" };
       if (token) {
         headers.Authorization = `Bearer ${token}`;
