@@ -27,4 +27,20 @@ function parseLogin({ username, password } = {}) {
   return { value: { username: username.trim(), password } };
 }
 
-module.exports = { parseRegister, parseLogin };
+const CODE = /^\d{6}$/;
+
+function parseEmailCode({ email, code } = {}) {
+  if (![email, code].every(isText) || email.length > 100 || !CODE.test(code)) {
+    return { error: 'Enter your email and the 6-digit code.' };
+  }
+  return { value: { email: email.trim().toLowerCase(), code } };
+}
+
+function parseChallengeCode({ challengeToken, code } = {}) {
+  if (!isText(challengeToken) || challengeToken.length > 1000 || !isText(code) || !CODE.test(code)) {
+    return { error: 'Enter the 6-digit code.' };
+  }
+  return { value: { challengeToken, code } };
+}
+
+module.exports = { parseRegister, parseLogin, parseEmailCode, parseChallengeCode };
