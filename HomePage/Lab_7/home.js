@@ -13,9 +13,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     sessionStorage.removeItem(tokenKey);
   };
 
+  // Show the nav items for the current login state (see nav [data-auth] in Home-page-style.css)
+  const setNavState = (user) => {
+    document.body.classList.toggle('logged-in', Boolean(user));
+    document.body.classList.toggle('logged-out', !user);
+    const navUser = document.getElementById('navUser');
+    if (navUser) {
+      navUser.textContent = '';
+      if (user && user.username) {
+        const name = document.createElement('strong');
+        name.textContent = user.username; // textContent, never innerHTML, so a username cannot inject HTML
+        navUser.append('Signed in as ', name);
+      }
+    }
+  };
+
   // Check if a stored auth token exists; if not, redirect immediately to login.html
   const token = getStoredToken();
   if (!token) {
+    setNavState(null);
     window.location.href = 'login.html';
     return;
   }
@@ -34,13 +50,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       // If the token is invalid, expired, or rejected, clear storage and send user to login.html
       if (!meResponse.ok) {
         clearStoredToken();
+        setNavState(null);
         window.location.href = 'login.html';
         return;
       }
+      const me = await meResponse.json().catch(() => ({}));
+      setNavState(me.user || {});
     } catch (err) {
       // Log network/request errors without forcing a redirect if the request itself threw
       console.error('Session check failed:', err);
+      setNavState({});
     }
+  } else {
+    setNavState({});
   }
 
   // Handle logout button click
@@ -67,6 +89,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       } finally {
         // Always clear client-side stored tokens and redirect to login.html
         clearStoredToken();
+        setNavState(null);
         window.location.href = 'login.html';
       }
     });

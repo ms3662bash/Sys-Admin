@@ -1,32 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SysAdmin Notes - Register</title>
-    <link rel="stylesheet" href="styles1.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SysAdmin Notes - Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Same look as login.html -->
+  <link rel="stylesheet" href="login-styles.css?v=style1">
 </head>
-<body>
+<body class="login-body">
+  <div class="login-card">
+    <h2>Register</h2>
+    <form id="register-form" action="/register" method="POST">
 
-    <div class="register-card">
-        <h2>Register</h2>
-        <form id="register-form" action="/register" method="POST">
-            <div class="form-group">
-                <input type="text" id="reg-username" name="username" placeholder="username" required>
-            </div>
-            <div class="form-group">
-                <input type="email" id="reg-email" name="email" placeholder="email" required>
-            </div>
-            <div class="form-group">
-                <input type="password" id="reg-password" name="password" placeholder="password" required>
-            </div>
-            <button type="submit" class="register-btn">Register button</button>
-            <div id="message" role="status"></div>
-        </form>
-    </div>
+      <div class="form-group">
+        <label for="reg-username">USERNAME</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-regular fa-user"></i>
+          </div>
+          <input type="text" id="reg-username" name="username" placeholder="Choose a username" autocomplete="username" required>
+        </div>
+      </div>
 
-    <script src="api-config.js"></script>
-    <script src="config.js"></script>
-    <script src="register.js"></script>
+      <div class="form-group">
+        <label for="reg-email">EMAIL</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <input type="email" id="reg-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">PASSWORD</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <input type="password" id="reg-password" name="password" placeholder="10-30 chars, Aa, 1, symbol" autocomplete="new-password" required>
+        </div>
+      </div>
+
+      <button type="submit" class="login-btn">REGISTER</button>
+      <div id="message" role="status"></div>
+    </form>
+    <p class="auth-footer">Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+
+  <script src="api-config.js?v=mfa1"></script>
+  <script src="config.js?v=mfa1"></script>
+  <script src="register.js?v=mfa1"></script>
 </body>
 </html>

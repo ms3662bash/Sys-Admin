@@ -89,6 +89,26 @@ nav a.active {
   background-color: var(--bg-subtle);
 }
 
+/* Login-state nav: items stay hidden until home.js knows whether the user is logged in */
+nav [data-auth] {
+  display: none;
+}
+
+body.logged-in nav [data-auth="user"],
+body.logged-out nav [data-auth="guest"] {
+  display: revert;
+}
+
+.nav-user {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  padding: 6px 4px;
+}
+
+.nav-user strong {
+  color: var(--text-primary);
+}
+
 #logoutBtn {
   padding: 7px 14px;
   font-size: 0.9rem;

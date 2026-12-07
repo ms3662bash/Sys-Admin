@@ -1,82 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- ===========================================
-       Doctrine: Load shared styling and set responsive viewport for the SysAdmin Notes verification screen.
-       =========================================== -->
-  <title>Verify Account — SysAdmin Notes</title>
-  <link rel="stylesheet" href="verify-styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SysAdmin Notes - Verify</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Same look as login.html -->
+  <link rel="stylesheet" href="login-styles.css?v=style1">
 </head>
-<body>
-  <main class="auth-container">
-    <section class="auth-card" aria-labelledby="verify-title">
-      <h1 id="verify-title">Account Verification</h1>
-      <p id="verify-subtitle" class="subtitle">
-        Enter the 6-digit verification code sent to your email.
-      </p>
+<body class="login-body">
+  <main class="login-card" aria-labelledby="verify-title">
+    <!-- Title and subtitle are set by register-login-verify.js for register / login / MFA -->
+    <h2 id="verify-title">Account Verification</h2>
+    <p id="verify-subtitle" class="auth-subtitle">
+      Enter the 6-digit verification code sent to your email.
+    </p>
 
-      <!-- =======================================================
-           Doctrine: Keep status/error feedback accessible and isolated before the form so users get immediate validation or server responses.
-           ======================================================= -->
-      <div id="verify-feedback" class="feedback-banner" role="alert" aria-live="polite" hidden></div>
+    <!-- Status/error feedback from the client checks and the backend -->
+    <div id="verify-feedback" class="feedback-banner" role="alert" aria-live="polite" hidden></div>
 
-      <form id="verify-form" novalidate>
-        <div class="form-group">
-          <label for="verify-email">Email Address</label>
-          <input
-            type="email"
-            id="verify-email"
-            name="email"
-            autocomplete="email"
-            placeholder="you@example.com"
-            required
-          />
+    <form id="verify-form" novalidate>
+      <div class="form-group">
+        <label for="verify-email">EMAIL</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <input type="email" id="verify-email" name="email" autocomplete="email" placeholder="you@example.com" required>
         </div>
-
-        <!-- =======================================================
-             Doctrine: Collect a 6-digit numeric verification/MFA code and trigger code submission cleanly.
-             ======================================================= -->
-        <div class="form-group">
-          <label for="verify-code">Verification / MFA Code</label>
-          <input
-            type="text"
-            id="verify-code"
-            name="code"
-            inputmode="numeric"
-            maxlength="6"
-            pattern="[0-9]{6}"
-            placeholder="123456"
-            required
-          />
-        </div>
-
-        <button type="submit" id="verify-btn" class="btn-primary">Verify Code</button>
-      </form>
-
-      <!-- =======================================================
-           Doctrine: Provide secondary resend and cooldown status controls without submitting the main code form.
-           ======================================================= -->
-      <div class="verify-actions">
-        <button type="button" id="resend-btn" class="btn-secondary">Resend Code</button>
-        <span id="resend-timer" class="helper-text" aria-live="polite"></span>
       </div>
 
-      <!-- =======================================================
-           Doctrine: Offer an escape link back to login and load Back-End config before the verification script.
-           ======================================================= -->
-      <p class="auth-footer">
-        <a href="login.html">Back to Login</a>
-      </p>
-    </section>
+      <div class="form-group">
+        <label for="verify-code">6-DIGIT CODE</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <input type="text" id="verify-code" name="code" inputmode="numeric" autocomplete="one-time-code"
+                 maxlength="6" pattern="[0-9]{6}" placeholder="123456" required>
+        </div>
+      </div>
+
+      <button type="submit" id="verify-btn" class="login-btn">Verify Code</button>
+    </form>
+
+    <!-- Resend and cooldown, separate from the main form -->
+    <div class="verify-actions">
+      <button type="button" id="resend-btn" class="secondary-btn">Resend Code</button>
+      <span id="resend-timer" class="helper-text" aria-live="polite"></span>
+    </div>
+
+    <p class="auth-footer"><a href="login.html">Back to Login</a></p>
   </main>
 
-  <script src="config.js"></script>
-
-  <!-- =======================================================
-       Called here: Loads verify.js after the DOM elements and config.js are ready so it can bind form/resend handlers and read APP_CONFIG.
-       ======================================================= -->
-  <script src="register-login-verify.js"></script>
+  <script src="config.js?v=mfa1"></script>
+  <script src="api-config.js?v=mfa1"></script>
+  <!-- Loads after the elements above and the config so it can bind handlers and read APP_CONFIG -->
+  <script src="register-login-verify.js?v=mfa1"></script>
 </body>
 </html>

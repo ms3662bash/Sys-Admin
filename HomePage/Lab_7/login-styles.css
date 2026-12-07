@@ -99,3 +99,111 @@
 .login-btn:hover {
   background-color: #368a59;
 }
+
+/* ==========================================================================
+   Shared by register.html and verify.html so they match the login page
+   ========================================================================== */
+.login-card h2 {
+  text-transform: uppercase;
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #718096;
+  margin: -14px 0 20px 0;
+}
+
+.input-container input:disabled {
+  background-color: #f8fafc;
+}
+
+.login-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  width: 100%;
+  background-color: #ffffff;
+  color: #2c3e50;
+  border: 1px solid #d1d5db;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #a0aec0;
+}
+
+.verify-actions {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.helper-text {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #718096;
+}
+
+.feedback-banner {
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 9px 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+.feedback-banner[hidden] {
+  display: none;
+}
+
+.feedback-error {
+  background-color: #fdecea;
+  border-color: #f5c2c0;
+  color: #b42318;
+}
+
+.feedback-success {
+  background-color: #e8f6ee;
+  border-color: #b7e1c7;
+  color: #256d45;
+}
+
+#message {
+  margin-top: 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-footer {
+  margin: 20px 0 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #718096;
+}
+
+.auth-footer a {
+  color: #42a66c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  text-transform: uppercase;
+}

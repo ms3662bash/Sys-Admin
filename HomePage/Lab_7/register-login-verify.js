@@ -4,7 +4,7 @@
 // user arrived from registration or login (and whether MFA or email verification
 // is required), pre-filling any known email address.
 // ============================================================================
-const API_BASE = window.APP_CONFIG?.apiBaseUrl || "";
+const VERIFY_API_BASE = window.APP_CONFIG?.apiBaseUrl || "";
 
 const params = new URLSearchParams(window.location.search);
 const flow = params.get("flow") || sessionStorage.getItem("verifyFlow") || "register";
@@ -106,8 +106,8 @@ verifyForm.addEventListener("submit", async (event) => {
 
   const endpoint =
     flow === "login" && mode === "mfa"
-      ? `${API_BASE}/api/auth/mfa/verify`
-      : `${API_BASE}/api/auth/verify`;
+      ? `${VERIFY_API_BASE}/api/auth/mfa/verify`
+      : `${VERIFY_API_BASE}/api/auth/verify`;
 
   const payload = {
     email,
@@ -138,16 +138,16 @@ verifyForm.addEventListener("submit", async (event) => {
     sessionStorage.removeItem("verificationToken");
 
     if (data.token) {
-      sessionStorage.setItem("authToken", data.token);
+      localStorage.setItem(window.APP_CONFIG?.TOKEN_KEY || "token", data.token);
     }
     if (data.user) {
       sessionStorage.setItem("currentUser", JSON.stringify(data.user));
     }
 
-    if (flow === "login" || data.token) {
+    if (data.token) {
       showFeedback("Verification complete! Redirecting to SysAdmin Notes...", "success");
       setTimeout(() => {
-        window.location.href = "home.html";
+        window.location.href = "index.html";
       }, 600);
     } else {
       showFeedback("Email verified! You can now log in.", "success");
@@ -181,7 +181,7 @@ resendBtn.addEventListener("click", async () => {
   resendBtn.textContent = "Sending...";
 
   try {
-    const response = await fetch(`${API_BASE}/api/auth/resend-code`, {
+    const response = await fetch(`${VERIFY_API_BASE}/api/auth/resend-code`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

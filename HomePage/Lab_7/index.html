@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SysAdmin Notes</title>
-    <link rel="stylesheet" href="Home-page-style.css">
+    <link rel="stylesheet" href="Home-page-style.css?v=nav1">
 </head>
 <body>
     <!-- Header Navigation -->
@@ -13,10 +13,12 @@
             <h1>SYADMIN NOTES</h1>
             <nav>
                 <a href="index.html" class="active">Home</a>
-                <a href="login.html">Login</a>
-                <a href="register.html">Register</a>
+                <!-- Shown only when logged out / logged in (home.js sets body.logged-in or body.logged-out) -->
+                <a href="login.html" data-auth="guest">Login</a>
+                <a href="register.html" data-auth="guest">Register</a>
+                <span id="navUser" class="nav-user" data-auth="user"></span>
                 <!-- ======= Logout button added below ============ -->
-                <button id="logoutBtn" type="button">Logout</button>
+                <button id="logoutBtn" type="button" data-auth="user">Logout</button>
                 <!-- ====== End of logout button ========================= -->
             </nav>
         </div>
@@ -132,11 +134,12 @@
     </main>
   <!-- ======= Frontend scripts added below: loads shared API/token config (config.js) and handles auth check, 
     logout flow, and note search (home.js) ============ -->
-    <script src="config.js"></script>
+    <script src="config.js?v=mfa1"></script>
+    <script src="api-config.js?v=mfa1"></script>
     <!-- ###################### ADDED BELOW: Loads search.js before home.js so search/filter bindings initialize cleanly ###################### -->
-    <script src="search.js"></script>
+    <script src="search.js?v=mfa1"></script>
     <!-- ###################### END ADDED SEARCH SCRIPT ###################### -->
-    <script src="home.js"></script>
+    <script src="home.js?v=nav1"></script>
     <!-- ====== End of frontend scripts ========================= -->
 </body>
 </html>
