@@ -40,20 +40,27 @@ loginForm.addEventListener("submit", async function(event) {
         const data = await response.json();
 
         // Checks if the HTTP response code is successful (200-299) AND the server JSON says success: true
-        if (response.ok && data.success) {
-            
-            // STEP 4 (SUCCESS): Updates the UI message box to green text letting the user know it worked
-            messageDiv.textContent = "Login successful! Redirecting...";
+        if (response.ok && data.mfaRequired) {
+            // STEP 4 (PASSWORD OK): The backend emailed a 6-digit code. Keep the challenge token
+            // (proof the password was right) for the verify page, then go enter the code.
+            sessionStorage.setItem("mfaChallengeToken", data.challengeToken);
+            sessionStorage.setItem("pendingVerifyEmail", data.email);
+            sessionStorage.setItem("verifyFlow", "login");
+            messageDiv.textContent = "Password accepted. Check your email for a login code...";
             messageDiv.style.color = "#5cb85c"; // Green color
-            
-            // If the server sent back a secure authentication token, save it safely in the browser's local storage
-            if (data.token) {
-                localStorage.setItem("authToken", data.token);
-            }
-
-            // Redirects the user to the home page after 1.5 seconds
             setTimeout(() => {
-                window.location.href = "index.html";
+                window.location.href = "verify.html?flow=login&mode=mfa";
+            }, 800);
+
+        } else if (response.status === 403 && data.needsVerification) {
+            // Email not verified yet: the backend sent a verification code instead
+            sessionStorage.setItem("pendingVerifyEmail", data.email);
+            sessionStorage.setItem("verifyFlow", "login");
+            sessionStorage.removeItem("mfaChallengeToken");
+            messageDiv.textContent = data.error;
+            messageDiv.style.color = "#d9534f";
+            setTimeout(() => {
+                window.location.href = "verify.html?flow=login&mode=verify";
             }, 1500);
 
         } else {

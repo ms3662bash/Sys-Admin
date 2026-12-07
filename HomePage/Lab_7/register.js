@@ -61,8 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 showSuccess(data.message || 'Registration successful! Redirecting to login...');
                 registerForm.reset();
                 
+                // Next step: enter the 6-digit code emailed by the backend
+                sessionStorage.setItem('verifyFlow', 'register');
+                sessionStorage.setItem('pendingVerifyEmail', data.email || email);
+                sessionStorage.removeItem('mfaChallengeToken');
                 setTimeout(() => {
-                    window.location.href = 'login.html';
+                    window.location.href = 'verify.html?flow=register&email=' + encodeURIComponent(data.email || email);
                 }, 2000);
             } else {
                 showError(data.error || 'Registration failed. Please try again.');

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SysAdmin Notes - Verify</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Same look as login.html -->
+  <link rel="stylesheet" href="login-styles.css?v=style1">
+</head>
+<body class="login-body">
+  <main class="login-card" aria-labelledby="verify-title">
+    <!-- Title and subtitle are set by register-login-verify.js for register / login / MFA -->
+    <h2 id="verify-title">Account Verification</h2>
+    <p id="verify-subtitle" class="auth-subtitle">
+      Enter the 6-digit verification code sent to your email.
+    </p>
+
+    <!-- Status/error feedback from the client checks and the backend -->
+    <div id="verify-feedback" class="feedback-banner" role="alert" aria-live="polite" hidden></div>
+
+    <form id="verify-form" novalidate>
+      <div class="form-group">
+        <label for="verify-email">EMAIL</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <input type="email" id="verify-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="verify-code">6-DIGIT CODE</label>
+        <div class="input-container">
+          <div class="icon-box">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <input type="text" id="verify-code" name="code" inputmode="numeric" autocomplete="one-time-code"
+                 maxlength="6" pattern="[0-9]{6}" placeholder="123456" required>
+        </div>
+      </div>
+
+      <button type="submit" id="verify-btn" class="login-btn">Verify Code</button>
+    </form>
+
+    <!-- Resend and cooldown, separate from the main form -->
+    <div class="verify-actions">
+      <button type="button" id="resend-btn" class="secondary-btn">Resend Code</button>
+      <span id="resend-timer" class="helper-text" aria-live="polite"></span>
+    </div>
+
+    <p class="auth-footer"><a href="login.html">Back to Login</a></p>
+  </main>
+
+  <script src="config.js?v=mfa1"></script>
+  <script src="api-config.js?v=mfa1"></script>
+  <!-- Loads after the elements above and the config so it can bind handlers and read APP_CONFIG -->
+  <script src="register-login-verify.js?v=mfa1"></script>
+</body>
+</html>
