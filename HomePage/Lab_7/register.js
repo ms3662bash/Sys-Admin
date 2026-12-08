@@ -1,52 +1,55 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Defines the destination URL for the Back-End VM API endpoint that handles registration
-    const BACKEND_URL = API_BASE + "/api/auth/register";
+    const apiBase =
+        window.APP_CONFIG?.apiBaseUrl ||
+        window.APP_CONFIG?.API_BASE_URL ||
+        (typeof API_BASE !== 'undefined' ? API_BASE : '');
 
-    const registerForm = document.querySelector('form[action="/register"]');
-    
+    const BACKEND_URL = `${apiBase}/api/auth/register`;
+
+    const registerForm =
+        document.querySelector('form[action="/register"]') ||
+        document.getElementById('registerForm') ||
+        document.querySelector('form');
+
     if (!registerForm) return;
 
-    const messageContainer = document.getElementById("message");
+    const messageContainer = document.getElementById('message');
 
     registerForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        // Cleared previous messages
-        messageContainer.textContent = '';
-        messageContainer.style.color = '';
-        // extract input values
-        const usernameInput = registerForm.querySelector('input[name="username"]')
+        if (messageContainer) {
+            messageContainer.textContent = '';
+            messageContainer.style.color = '';
+        }
+
+        const usernameInput = registerForm.querySelector('input[name="username"]');
         const emailInput = registerForm.querySelector('input[name="email"]');
         const passwordInput = registerForm.querySelector('input[name="password"]');
 
-        const username = usernameInput.value.trim();
-        const email = emailInput.value.trim();
-        const password = passwordInput.value;
-        //==============================================
-        //Password validation rules
-        //===============================================
-        if (!username || !email || !password){
+        const username = usernameInput ? usernameInput.value.trim() : '';
+        const email = emailInput ? emailInput.value.trim() : '';
+        const password = passwordInput ? passwordInput.value : '';
+
+        if (!username || !email || !password) {
             showError('All fields are required.');
             return;
         }
-        //email format verification
-        //===========================
+
         const emailRule = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRule.test(email)){
+        if (!emailRule.test(email)) {
             showError('Please enter a valid email address.');
             return;
         }
-    //======================================================================
+
         const passwordRule = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9]).{10,30}$/;
         if (!passwordRule.test(password)) {
-                showError('Password must be 10-30 characters long and include at least one lower and upper case letter, one number, and one special character.');
-                return;
-            }
-        
+            showError('Password must be 10-30 characters long and include at least one lower and upper case letter, one number, and one special character.');
+            return;
+        }
 
         const payload = { username, email, password };
 
         try {
-            // Updated to use BACKEND_URL pointing to Team Member 2's VM
             const response = await fetch(BACKEND_URL, {
                 method: 'POST',
                 headers: {
@@ -55,13 +58,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify(payload)
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
 
             if (response.ok) {
-                showSuccess(data.message || 'Registration successful! Redirecting to login...');
+                showSuccess(data.message || 'Registration successful! Redirecting to verification...');
                 registerForm.reset();
-                
-                // Next step: enter the 6-digit code emailed by the backend
+
                 sessionStorage.setItem('verifyFlow', 'register');
                 sessionStorage.setItem('pendingVerifyEmail', data.email || email);
                 sessionStorage.removeItem('mfaChallengeToken');
@@ -69,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     window.location.href = 'verify.html?flow=register&email=' + encodeURIComponent(data.email || email);
                 }, 2000);
             } else {
-                showError(data.error || 'Registration failed. Please try again.');
+                showError(data.error || data.message || 'Registration failed. Please try again.');
             }
         } catch (err) {
             console.error('Network or server error:', err);
@@ -78,9 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function showMessage(text, color) {
+        if (!messageContainer) return;
         messageContainer.textContent = text;
         messageContainer.style.color = color;
     }
-    function showError(text) { showMessage(text, "#d9534f"); }
-    function showSuccess(text) { showMessage(text, "#5cb85c"); }
+    function showError(text) { showMessage(text, '#d9534f'); }
+    function showSuccess(text) { showMessage(text, '#5cb85c'); }
 });
