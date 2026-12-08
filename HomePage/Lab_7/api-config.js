@@ -5,15 +5,19 @@ const DEFAULT_TOKEN_KEY = "token";
 
 if (typeof window !== "undefined") {
   const existingConfig =
-    typeof APP_CONFIG !== "undefined"
+    typeof APP_CONFIG !== "undefined" && APP_CONFIG && typeof APP_CONFIG === "object"
       ? APP_CONFIG
       : window.APP_CONFIG && typeof window.APP_CONFIG === "object"
         ? window.APP_CONFIG
         : {};
 
-  existingConfig.API_BASE_URL = API_BASE;
-  existingConfig.apiBaseUrl = API_BASE;
-  existingConfig.TOKEN_KEY = existingConfig.TOKEN_KEY || existingConfig.tokenKey || DEFAULT_TOKEN_KEY;
+  const resolvedBaseUrl =
+    existingConfig.API_BASE_URL || existingConfig.apiBaseUrl || API_BASE;
+
+  existingConfig.API_BASE_URL = resolvedBaseUrl;
+  existingConfig.apiBaseUrl = resolvedBaseUrl;
+  existingConfig.TOKEN_KEY =
+    existingConfig.TOKEN_KEY || existingConfig.tokenKey || DEFAULT_TOKEN_KEY;
   existingConfig.tokenKey = existingConfig.tokenKey || existingConfig.TOKEN_KEY;
 
   window.APP_CONFIG = existingConfig;
