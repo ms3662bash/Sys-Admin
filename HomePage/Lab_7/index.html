@@ -10,7 +10,7 @@
     <!-- Header Navigation -->
     <header class="site-header">
         <div class="container header-content">
-            <h1>SYADMIN NOTES</h1>
+            <h1>SYSADMIN NOTES</h1>
             <nav>
                 <a href="index.html" class="active">Home</a>
                 <!-- Shown only when logged out / logged in (home.js sets body.logged-in or body.logged-out) -->
@@ -28,7 +28,6 @@
     <main class="container">
         <!-- Search Bar (API Search Placeholder) -->
         <section class="search-section">
-            <!-- ###################### ADDED BELOW: Search input wrapped in .search-controls with category filter, clear button, and live status banner ###################### -->
             <div class="search-controls">
                 <input type="text" id="searchInput" placeholder="Search technical notes by title or category..." aria-label="Search technical notes by title or category">
                 <select id="categoryFilter" aria-label="Filter notes by category">
@@ -47,7 +46,6 @@
                 <button type="button" id="clearSearchBtn">Clear</button>
             </div>
             <div id="searchStatus" class="search-status" role="status" aria-live="polite"></div>
-            <!-- ###################### END ADDED SEARCH CONTROLS ###################### -->
         </section>
 
         <!-- Cards Grid -->
@@ -56,8 +54,7 @@
             <div class="card">
                 <div class="card-icon">
                     <img src="server_rack.jpg" alt="Server Rack Icon" style="width: 48px; height: 48px;">
-                     </div>
-
+                </div>
                 <h3>Automating Server Deployments with Ansible</h3>
                 <p>Automating server deployments with Ansible configuring server environments with boilerplate.</p>
                 <div class="card-tags">
@@ -70,7 +67,7 @@
             <div class="card">
                 <div class="card-icon">
                     <img src="code_bracket.jpg" alt="Code Brackets Icon" style="width: 48px; height: 48px;">
-                  </div>
+                </div>
                 <h3>Troubleshooting Kubernetes Pods</h3>
                 <p>Troubleshooting Kubernetes pods or container base image for upcoming programming Kubernetes pods.</p>
                 <div class="card-tags">
@@ -85,7 +82,7 @@
                     <img src="terminal.jpg" alt="Terminal Prompt Icon" style="width: 48px; height: 48px;">
                 </div>
                 <h3>PostgreSQL Performance Tuning Tips</h3>
-                <p>PostgreSQL for performance tuning tips, user user and database connections.</p>
+                <p>PostgreSQL for performance tuning tips, user and database connections.</p>
                 <div class="card-tags">
                     <span class="tag">Database</span>
                     <span class="tag">PostgreSQL</span>
@@ -93,19 +90,6 @@
             </div>
 
             <!-- Card 4 -->
-            <div class="card">
-            <div class="card-icon">
-                    <img src="postgresql.jpg" alt="PostgreSQL Logo" style="width: 48px; height: 48px;">
-                </div>
-    <h3>PostgreSQL Performance Tuning Tips</h3>
-    <p>PostgreSQL for performance tuning tips, user and database connections.</p>
-    <div class="card-tags">
-        <span class="tag">Database</span>
-        <span class="tag">PostgreSQL</span>
-    </div>
-</div>
-
-            <!-- Card 5 -->
             <div class="card">
                 <div class="card-icon">
                     <img src="setting.jpg" alt="Database Settings Icon" style="width: 48px; height: 48px;">
@@ -118,7 +102,7 @@
                 </div>
             </div>
 
-            <!-- Card 6 -->
+            <!-- Card 5 -->
             <div class="card">
                 <div class="card-icon">
                     <img src="nginx.jpg" alt="Nginx Logo" style="width: 48px; height: 48px;">
@@ -132,14 +116,10 @@
             </div>
         </div>
     </main>
-  <!-- ======= Frontend scripts added below: loads shared API/token config (config.js) and handles auth check, 
-    logout flow, and note search (home.js) ============ -->
+
     <script src="config.js?v=mfa1"></script>
     <script src="api-config.js?v=mfa1"></script>
-    <!-- ###################### ADDED BELOW: Loads search.js before home.js so search/filter bindings initialize cleanly ###################### -->
     <script src="search.js?v=mfa1"></script>
-    <!-- ###################### END ADDED SEARCH SCRIPT ###################### -->
     <script src="home.js?v=nav1"></script>
-    <!-- ====== End of frontend scripts ========================= -->
 </body>
 </html>
