@@ -1,5 +1,5 @@
-// Address of the Express backend VM (Tailscale). Change it only here.
-const API_BASE = "http://100.121.74.104:3000";
+// Empty string routes requests through the Front-End Nginx /api/ reverse proxy.
+const API_BASE = "";
 
 const DEFAULT_TOKEN_KEY = "token";
 
